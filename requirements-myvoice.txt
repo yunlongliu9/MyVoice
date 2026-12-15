@@ -1,0 +1,5 @@
+lingua-language-detector>=2,<3
+mlx-audio
+mlx-whisper
+numpy
+soundfile

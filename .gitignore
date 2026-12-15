@@ -1,0 +1,21 @@
+# Local recordings, transcripts, model weights and generated speech
+/data/
+/output/
+/outputs/
+/models/
+*.wav
+*.m4a
+*.mp3
+*.flac
+*.aac
+*.mov
+*.mp4
+*.safetensors
+*.bak
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/

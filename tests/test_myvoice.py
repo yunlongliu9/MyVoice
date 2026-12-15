@@ -53,7 +53,8 @@ Artificial intelligence is transforming the way we live and work.
                 script.parent.mkdir(parents=True)
                 script.write_text("Heute lernen wir gemeinsam Deutsch.")
 
-                def fake(w, t, s, d):
+                def fake(w, t, s, d, lang):
+                    self.assertEqual(lang, "de")
                     shutil.copyfile(w, d)
 
                 with (
@@ -69,3 +70,12 @@ Artificial intelligence is transforming the way we live and work.
                     self.assertEqual(len(list(Path("output").rglob("*.wav"))), 3)
             finally:
                 os.chdir(old)
+
+    def test_inline(self):
+        self.assertEqual(
+            list(split_script("今天学习[de]stellen[/de]，英语是[en]put[/en]。")),
+            [("zh", "今天学习"), ("de", "stellen"), ("zh", "，英语是"), ("en", "put")],
+        )
+        self.assertEqual(list(split_script("[de]Gift[/de]。")), [("de", "Gift")])
+        with self.assertRaises(ValueError):
+            list(split_script("[de]stellen[/en]"))

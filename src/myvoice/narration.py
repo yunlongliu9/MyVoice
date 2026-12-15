@@ -41,10 +41,12 @@ def narrate(done, records, preview):
             }
             print("配音", relative, refs, flush=True)
             if preview:
+                for code, phrase in parts:
+                    print(f"[{code}] {phrase}")
                 continue
             dest = export_path(p.stem)
             with render(
-                [(refs[lang], s) for lang, s in parts], dest.parent
+                [(lang, refs[lang], s) for lang, s in parts], dest.parent
             ) as combined:
                 if p.read_text("utf-8-sig").strip() != body:
                     raise ValueError("文稿发生变化，请重试")

@@ -24,7 +24,7 @@ def generate_samples(done, records):
             if r.get("test") == tag and previous.is_file():
                 continue
             dest = export_path(Path(name).name)
-            synth(Path(str(base) + ".wav"), text, TEST[lang], dest)
+            synth(Path(str(base) + ".wav"), text, TEST[lang], dest, lang)
             r["test"] = tag
             r["export"] = str(dest)
             save(db, records)

@@ -38,3 +38,15 @@ echo 'Heute lernen wir gemeinsam Deutsch.' > data/text/example.txt
 ## 版本管理
 
 项目忽略新录音、文稿、权重与输出目录。Git 仍会跟踪先前提交过的文件。提交前运行 `git status --short` 和 `git diff --cached --name-only`，只暂存需要的代码文件。仅使用获得授权的声音素材。
+
+## 句内指定语言
+
+在 data/text 的 UTF-8 文稿中可按片段指定语言。
+
+```text
+今天学习 [de]stellen[/de]，意思是放置。
+[de]Ich stelle das Glas auf den Tisch.[/de]
+英语里可以说 [en]put[/en]。
+```
+
+[zh]、[de]、[en] 需要配对且不能嵌套。未标记部分继续自动判断，含汉字的片段优先中文。程序去掉标签，分别选择参考声音，向模型传递对应的 lang_code，再拼接结果。分段之间有短暂停顿，建议完整例句整体标注。使用 ./start.sh --preview 查看待生成文稿的分段。已归档的旧文稿修改标签后才会重新生成。

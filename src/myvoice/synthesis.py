@@ -13,14 +13,24 @@ def model():
     return load_model(MODEL)
 
 
-def synth(wav, transcript, test, dest):
+LANG_CODES = {"de": "german", "en": "english", "zh": "chinese"}
+
+
+def synth(wav, transcript, test, dest, lang):
     import mlx.core as mx
     import numpy as np
     import soundfile as sf
 
     m = model()
     mx.random.seed(42)
-    chunks = list(m.generate(text=test, ref_audio=str(wav), ref_text=transcript))
+    chunks = list(
+        m.generate(
+            lang_code=LANG_CODES[lang],
+            text=test,
+            ref_audio=str(wav),
+            ref_text=transcript,
+        )
+    )
     audio = np.concatenate([np.asarray(c.audio).reshape(-1) for c in chunks])
     if not audio.size or not np.isfinite(audio).all():
         raise ValueError("生成结果无效")
@@ -38,13 +48,14 @@ def render(plan, folder):
         part = Path(temp) / "part.wav"
         combined = Path(temp) / "all.wav"
         with wave.open(str(combined), "wb") as out:
-            for i, (ref, phrase) in enumerate(plan):
+            for i, (lang, ref, phrase) in enumerate(plan):
                 base = str(Path("data/processed") / ref)
                 synth(
                     Path(base + ".wav"),
                     Path(base + ".txt").read_text("utf8").strip(),
                     phrase,
                     part,
+                    lang,
                 )
                 with wave.open(str(part), "rb") as f:
                     fmt = f.getparams()[:3]

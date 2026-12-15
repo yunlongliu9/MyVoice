@@ -1,0 +1,50 @@
+{
+  "de": {
+    "key": "292236fedfc729ec6dc9533674ca8be597c2b5541c3e7ef7fd6fa2e14fb79958:e2506eaeb35089efcae78a99a99dcda36d8ea44f41ad4034ad6ff9969b639bd4",
+    "seconds": 13.995,
+    "lang": "de",
+    "source": "manual"
+  },
+  "de_r01": {
+    "key": "f24e3fbe7f60841ad2003cbff196a8fd595cf83a205b589de2c54adf73b48e00:fa2baaa133f9a5cba1824eba79052fadd5c80feb9bbe536c04eb71438b098852",
+    "seconds": 26.88,
+    "lang": "de",
+    "source": "manual"
+  },
+  "de_r02": {
+    "key": "64d000fdb6afb652c84ba5ceba232f6806334abbcdc1908ea75cac6d7490f2a0:ae5006b7420943e6b86efae49ba3b1796cfd9b322a233081283bc855426d0fcf",
+    "seconds": 29.525,
+    "lang": "de",
+    "source": "manual"
+  },
+  "de_r03": {
+    "key": "849c5ff7f758abc5ae9e810cae07ed4ff91e5de4209d3b7a5c282d6bb13003ff:e90c1ea68abfb04c66a16e91e0b3635f643b4a1e562d90f99723187be0a74deb",
+    "seconds": 20.224,
+    "lang": "de",
+    "source": "manual"
+  },
+  "de_r04": {
+    "key": "f7c0fd8faffa964f0aa76f16096228844b9017c38b9f72817ce4e2ba3e5acf2a:00bdcc0b83907199e3fe8a6d79f8c1414c0704aeb61dbdd48b9ab34dcc1bc689",
+    "seconds": 35.669,
+    "lang": "de",
+    "source": "manual"
+  },
+  "de_r05": {
+    "key": "2f794128a087029d27583d4257e2b3c6a5d5a58141787aa0ddf8f59d0ae52f00:aa9a93855683c42955e78bd3a6e4afd6641d1d6d4bf363e3246c984ac323c49d",
+    "seconds": 27.648,
+    "lang": "de",
+    "source": "manual"
+  },
+  "en": {
+    "key": "bdaee93983b740b87074a9aa8046ef077899e3abd1c7860fca54a5ce0526f505:f2b96c0f0c7951681d93be227dd1f2cf9ccc4d92f98a55ca211119598e65a3f3",
+    "seconds": 14.677,
+    "lang": "en",
+    "source": "manual"
+  },
+  "zh": {
+    "key": "f8ccf68cd1044ed7b11b5bbe07e529ca5900e033284554ce09c34915b032e795:ee45f921d758c700d67e22c3e592cfdb928dad93650cd872b6e6cefc89b83ce2",
+    "seconds": 15.531,
+    "lang": "zh",
+    "source": "manual"
+  }
+}

@@ -5,7 +5,7 @@
 在 myvoice 环境中执行以下命令。已有环境只缺语言检测器时可单独安装 lingua-language-detector。
 
 ```bash
-python3 -m pip install -r requirements-myvoice.txt
+"$CONDA_PREFIX/bin/python" -m pip install -r requirements-myvoice.txt
 chmod +x start.sh
 ./start.sh --check
 ./start.sh --preview
@@ -17,7 +17,7 @@ chmod +x start.sh
 - output/YYYY-MM-DD 保存 WAV，同日重名自动编号。data/scanned.json 和 data/narrated.json 追踪导入及配音。不要提交个人录音与文稿到公开仓库。
 - 选声优先根目录 de、zh、en 同名样本，时长 1–60 秒。文稿按句检测，含汉字的句子采用中文参考，短句可能误判。新增参考不会触发全部历史文稿重新生成。
 - start.sh 专管启动。src/myvoice 内 __main__ 负责调度，config 为配置，storage 保存历史和分配路径，references 扫描与选声，audio 转码转写，language 断句识别，synthesis 推理拼接，samples 试听，narration 配音，check 检查依赖。
-- 运行测试用 PYTHONPATH=src python3 -m unittest discover -s tests 。测试使用真实 FFmpeg 和 Lingua，模拟语音合成。
+- 运行测试用 PYTHONPATH=src "$CONDA_PREFIX/bin/python" -m unittest discover -s tests 。测试使用真实 FFmpeg 和 Lingua，模拟语音合成。
 
 ## 运行示例
 
@@ -31,7 +31,7 @@ echo 'Heute lernen wir gemeinsam Deutsch.' > data/text/example.txt
 程序按句选择中、德、英参考录音，使用 Qwen3-TTS Base 进行本地推理。录音导入不会更新模型权重。缺少语言识别依赖时，使用当前 Python 安装。
 
 ```bash
-python3 -m pip install 'lingua-language-detector>=2,<3'
+./start.sh --install-lingua
 ./start.sh --check
 ```
 

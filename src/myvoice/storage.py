@@ -23,11 +23,14 @@ def identity(p, t):
     return sha(p) + ":" + (sha(t) if t else "auto")
 
 
-def export_path(stem):
+def export_path(stem, extensions=(".wav",)):
     folder = Path("output") / date.today().isoformat()
     dest = folder / (stem + ".wav")
     version = 1
-    while dest.exists() or dest.is_symlink():
+    while any(
+        p.exists() or p.is_symlink()
+        for p in (dest.with_suffix(ext) for ext in extensions)
+    ):
         version += 1
         dest = folder / f"{stem}_{version:02d}.wav"
     dest.parent.mkdir(parents=True, exist_ok=True)

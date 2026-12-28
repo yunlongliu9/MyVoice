@@ -50,3 +50,36 @@ echo 'Heute lernen wir gemeinsam Deutsch.' > data/text/example.txt
 ```
 
 [zh]、[de]、[en] 需要配对且不能嵌套。未标记部分继续自动判断，含汉字的片段优先中文。程序去掉标签，分别选择参考声音，向模型传递对应的 lang_code，再拼接结果。分段之间有短暂停顿，建议完整例句整体标注。使用 ./start.sh --preview 查看待生成文稿的分段。已归档的旧文稿修改标签后才会重新生成。
+
+## 多角色对话
+
+在仓库根目录运行。对话稿放在 `data/text` **之外**，例如 `data/calls/call.txt`，避免被普通旁白扫描。UTF-8，每个非空行是一条字幕，用半角或全角冒号分开角色和纯台词。角色名不送入模型。语言由参考音决定，不使用行内标签。
+
+```text
+Frau Lode: Guten Tag.
+Jimmy: Könnte ich den Kurs wechseln?
+Frau Lode: Ja, gerne.
+```
+
+同目录创建 `call.voices.json`。使用两份不同的参考音时：
+
+```json
+{"Jimmy": "de", "Frau Lode": "de/lode"}
+```
+
+上例使用 `data/reference/de.wav` 和 `data/reference/de/lode.wav`，各配同名 TXT 原文。字符串为相对 data/reference 的样本名，不含扩展名。请使用获授权的 1–60 秒样本，用 de、en 或 zh 文件名或目录标记语言。缺失映射、重复使用同一参考音会中止。
+
+也可以直接复用已录好的某些角色，无需克隆。以下配置让 Jimmy 使用本地模型，Frau Lode 直接插入录音：
+
+```json
+{"Jimmy": "de", "Frau Lode": {"clips": "Lode"}}
+```
+
+录音相对于 TXT 所在目录，按**全剧非空行**从 001 编号。上例需要 Lode/001.wav、Lode/003.wav（每句也可用 MP3，不能同时有两个版本）。改稿后请同步检查编号和内容。全部使用录音时无需模型。
+
+```bash
+./start.sh --dialogue data/calls/call.txt --preview
+./start.sh --dialogue data/calls/call.txt
+```
+
+预览验证映射与文件名，若有参考音会先导入。正式执行只生成指定对话，每次新建一套文件，跳过同名输出编号。需要带 libmp3lame 的 FFmpeg。输出在 output/YYYY-MM-DD，含 24 kHz 单声道 WAV、128 kbps MP3、SRT、JSON。每句间隔 180 ms。JSON 的 duration_ms 和 cues 中的 start_ms、end_ms 按实际 PCM 采样数计，包含片段内部静音，适合按句切换画面。与普通旁白的历史记录独立。

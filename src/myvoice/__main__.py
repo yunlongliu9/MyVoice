@@ -21,7 +21,12 @@ def main():
         "--preview", action="store_true", help="导入后仅预览新文稿语言和参考选择"
     )
     cli.add_argument("--check", action="store_true", help="检查环境并退出")
+    cli.add_argument(
+        "--dialogue", type=Path, help="指定对话 TXT，读取同名 .voices.json"
+    )
     args = cli.parse_args()
+    if args.dialogue and (args.test or args.check):
+        cli.error("--dialogue 不能与 --test 或 --check 同用")
     if args.check:
         from .check import check
 
@@ -34,6 +39,14 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise SystemExit("已有导入任务在运行")
+        if args.dialogue:
+            from .dialogue import dialogue
+
+            try:
+                dialogue(args.dialogue, args.preview, args.require_text)
+            except (OSError, ValueError, RuntimeError) as exc:
+                raise SystemExit(f"对话失败: {exc}") from exc
+            return
         records = read(db)
         done, errors = ingest(records, args.require_text)
         if args.test:

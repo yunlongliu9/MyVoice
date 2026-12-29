@@ -83,3 +83,16 @@ Frau Lode: Ja, gerne.
 ```
 
 预览验证映射与文件名，若有参考音会先导入。正式执行只生成指定对话，每次新建一套文件，跳过同名输出编号。需要带 libmp3lame 的 FFmpeg。输出在 output/YYYY-MM-DD，含 24 kHz 单声道 WAV、128 kbps MP3、SRT、JSON。每句间隔 180 ms。JSON 的 duration_ms 和 cues 中的 start_ms、end_ms 按实际 PCM 采样数计，包含片段内部静音，适合按句切换画面。与普通旁白的历史记录独立。
+
+## 按 SRT 给视频配音
+
+需要 ffmpeg、ffprobe 和原有参考声音。将 Deutsch13.mp4 与 Deutsch13-Timing.srt 放在同一目录，也支持 Deutsch13.srt，两种字幕只留一份。无需 TXT 和旧 WAV。
+
+```bash
+./start.sh --video ~/Downloads/Deutsch13.mp4 --preview
+./start.sh --video ~/Downloads/Deutsch13.mp4
+```
+
+也可以把配套文件放进 data/video 后执行 ./start.sh --video。目录模式处理该层全部小写 .mp4。每次运行重新合成，在 output/YYYY-MM-DD 生成独立的 -dubbed.wav 和 -dubbed.mp4，保留原视频，成片音轨仅含新旁白。预览仍会导入参考音。
+
+每条字幕是一段朗读正文。默认无汉字按德语，有汉字按中文。英语及混合语言请显式标注各段 [en]...[/en]、[de]...[/de]、[zh]...[/zh]。使用 UTF-8 编号 SRT，时间不得重叠或超过视频时长。短段补静音，超长段用 atempo 最多加速到 1.5 倍，仍超时会报出段号并停止，不截断语句。不要同时运行其他配音进程。

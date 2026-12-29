@@ -24,7 +24,11 @@ def main():
     cli.add_argument(
         "--dialogue", type=Path, help="指定对话 TXT，读取同名 .voices.json"
     )
+    cli.add_argument("--video", nargs="?", type=Path, const=Path("data/video"),
+                     help="按配套 SRT 配音，指定 MP4 或目录，默认 data/video")
     args = cli.parse_args()
+    if args.video and (args.dialogue or args.test or args.check):
+        cli.error("--video 不能和 --dialogue、--test 或 --check 同用")
     if args.dialogue and (args.test or args.check):
         cli.error("--dialogue 不能与 --test 或 --check 同用")
     if args.check:
@@ -39,6 +43,14 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise SystemExit("已有导入任务在运行")
+        if args.video:
+            from .video import video
+
+            try:
+                video(args.video, args.preview, args.require_text)
+            except Exception as exc:
+                raise SystemExit(f"视频配音失败: {exc}") from exc
+            return
         if args.dialogue:
             from .dialogue import dialogue
 
